@@ -8,7 +8,6 @@
 
 ### 升级前确认
 - 已加载 PWF 与 `openclaw-server-health` Skill。
-- 已查询 ByteRover，未找到本主题已沉淀长期记忆。
 - 已用远端 npm registry 实测：
   - 当前：`OpenClaw 2026.5.22 (a374c3a)`
   - npm latest：`2026.6.1`
@@ -797,40 +796,6 @@
 
 ---
 
-## Session: 2026-04-27 晚上（长期记忆沉淀尝试：ByteRover 首条超时）
-
-### 用户目标
-- 对本仓库做一次长期记忆沉淀，把有用内容沉淀进 ByteRover。
-
-### 本次执行
-- 已盘点：
-  - `task_plan.md`
-  - `findings.md`
-  - `progress.md`
-  - `.brv/context-tree/`
-- 已确认：
-  - `brv --version` 为 `byterover-cli/3.7.0`
-  - `brv status` 可识别当前项目
-  - `brv query` 未召回同主题已有长期知识
-- 已筛选第一批候选沉淀主题。
-- 第一条沉淀尝试：
-  - 主题：`openclaw-server-health` 巡检 Skill
-  - 命令：`brv curate ... --timeout 600`
-  - 附带 5 个文件引用
-- 结果：
-  - `cur-1777298706998`
-  - `Task timed out after 600s`
-  - `brv review pending` 返回 `No pending reviews`
-
-### 当前状态
-- 本轮没有成功沉淀任何条目。
-- 已按仓库规则停止后续沉淀。
-- 未清空 `findings.md`。
-- 未删除 `task_plan.md` 中任何已完成 phase。
-- 未写入 Sedimentation Checkpoint。
-
----
-
 ## Session: 2026-04-27 晚上（删除仓库根目录 CLAUDE.md）
 
 ### 用户目标
@@ -922,11 +887,6 @@
 - ✅ 已读取 `task_plan.md` / `progress.md` / `findings.md` / `CLAUDE.md`
 - ✅ 已用正确的 `.agents` 技能路径补跑 `session-catchup`
 - ✅ 已检查 git 工作区，当前存在既有未提交修改与历史脚本残留；本轮不回滚无关改动
-- ✅ 已主动查询 ByteRover L1-3 长期记忆：
-  - `OpenClaw upgrade pnpm latest hotfix Deepseek model config`
-  - `openclaw latest version 2026.4.7 missing grammy pnpm`
-  - `Deepseek V4 Pro provider model OpenClaw`
-- 结果：未召回相关长期知识，继续按 PWF 记录和远程现场状态推进
 
 ### 升级前现场状态
 - ✅ 远程主机：
@@ -9350,10 +9310,6 @@ function isKimiCodingAnthropicEndpoint(model) { return false;
   - `progress.md`
   - `CLAUDE.md`
 - 已补跑 `session-catchup`，仅发现上一轮“进度已记录”的历史提示，无需额外恢复。
-- 已查询 ByteRover 长期记忆：
-  - `OpenClaw server health checks tailscale mihomo gateway cron maintenance`
-  - `Tailscale proxy mihomo openclaw gateway health baseline`
-  未召回相关长期知识。
 - 已复核现有 `collect_ubuntu_host_probe.sh`，确认它适合作为宽泛主机 probe，但缺少本仓库专用的 OpenClaw / cron / 代理健康轮询标准。
 - 已对远程 Ubuntu `100.64.65.65` 做只读复核，覆盖：
   - host baseline

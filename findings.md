@@ -1031,26 +1031,6 @@
   - Telegram webhook probe ok
   - webhook 仍为 `https://openclaw-24x7.tailda6e28.ts.net/telegram-webhook`
 
-## 新发现（2026-04-27）：ByteRover curate 带多个大文件引用时会超时，沉淀应进一步缩小粒度
-
-- 本轮尝试沉淀 `openclaw-server-health` 巡检 Skill。
-- 首条 `brv curate` 附带了 5 个文件引用：
-  - `.agents/skills/openclaw-server-health/SKILL.md`
-  - `.agents/skills/openclaw-server-health/scripts/run-openclaw-server-health.ps1`
-  - `SERVER_HEALTH_CHECKS.md`
-  - `server_health_check.sh`
-  - `AGENTS.md`
-- 结果：
-  - `cur-1777298706998`
-  - `Task timed out after 600s`
-  - `brv review pending` 返回 `No pending reviews`
-- 按仓库规则，本轮已停止后续沉淀，未清空或重建 PWF 文件。
-- 后续治理：
-  - 不要把 runbook / 大脚本作为首条 curate 的文件上下文一起塞进去
-  - 优先使用短的五字段摘要
-  - 单次只围绕一个主题
-  - 文件引用保持 0-1 个，必要时只引用小文件
-
 ## 新发现（2026-04-27）：仓库根目录 `CLAUDE.md` 已按用户要求删除，项目级规则入口收敛到 `AGENTS.md`
 
 - 已删除项目级文件：

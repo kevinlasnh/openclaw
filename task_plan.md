@@ -14,7 +14,6 @@
 ### Phase 1: 上下文恢复与只读巡检
 - **Status:** complete
 - 已读取 PWF 近期记录和 `openclaw-server-health` Skill。
-- 已查 ByteRover，本主题未找到已沉淀长期记忆；以 PWF 历史记录和远端 live 状态为准。
 - 已识别上次 2026.5.22 升级风险：
   - 非交互 SSH 需设置 `PNPM_HOME=$HOME/.local/share/pnpm`。
   - pnpm global shim 可能卡住或丢失。
@@ -96,7 +95,6 @@
 ### Phase 1: 上下文恢复与只读盘点
 - **Status:** complete
 - 已加载 `planning-with-files` 与 `openclaw-server-health`。
-- ByteRover 未找到本主题长期记忆，后续以远端 live 配置为准。
 - 标准只读巡检显示 OpenClaw `2026.5.22`，四个 Gateway 均在线。
 - 已确认 `dayong` 当前 live 配置：
   - provider: `zzedu`
@@ -1033,58 +1031,6 @@
 
 ### Phase 3: 重启与验收
 - **Status:** complete
-
-## 新任务（2026-04-27）：长期记忆沉淀尝试（ByteRover curate 首条超时，未清理 PWF）
-
-### 目标
-- 将本仓库 PWF 中可复用的长期知识沉淀到 ByteRover `.brv/context-tree/`
-- 只沉淀可复用决策、非显然故障根因、技术选型 why
-- 全部 curate 成功后再清理 `findings.md` 和已完成 phase
-
-### 当前进展
-- ✅ 已盘点三件套规模和章节索引：
-  - `task_plan.md`
-  - `findings.md`
-  - `progress.md`
-- ✅ 已确认 ByteRover CLI 可用：
-  - `byterover-cli/3.7.0`
-  - 项目 context tree 由 `.brv/context-tree/` 管理
-- ✅ 已查询长期知识库，当前未召回同主题历史
-- ✅ 已筛选第一批候选沉淀主题：
-  - `openclaw-server-health` 巡检 Skill
-  - `AGENTS.md` 替代项目级 `CLAUDE.md`
-  - main DeepSeek V4 Pro 唯一模型与直连
-  - dayong GLM 5.1 直连与 429 风险
-  - OpenClaw 2026.4.24 升级坑
-  - Telegram verbose 工具进度热修
-  - main 卡死 cron / stuck session 根因
-  - pnpm 全局安装 / wrapper 坑
-  - Kimi 工具链回归
-  - Mihomo / Tailscale Funnel / Webhook 稳态
-  - Memory Search / Vulkan OOM 处理
-- ❌ 第一条 `brv curate` 超时：
-  - `cur-1777298706998`
-  - `Task timed out after 600s`
-  - `brv review pending` 返回 `No pending reviews`
-- ✅ 已按仓库规则停止后续沉淀
-- ✅ 未清空 `findings.md`
-- ✅ 未删除已完成 `task_plan.md` phase
-- ✅ 未写入 Sedimentation Checkpoint
-
-### 下一步
-- 下次重试时不要给 `brv curate` 附带 5 个大文件引用。
-- 应改为更小主题、更短 content、零文件或 1 个小文件引用逐条沉淀。
-
-### Phase 1: 读取和筛选
-- **Status:** complete
-
-### Phase 2: ByteRover curate
-- **Status:** pending
-
-### Errors Encountered
-| Error | Attempt | Resolution |
-|-------|---------|------------|
-| `Task timed out after 600s` | 首条沉淀 `openclaw-server-health`，同时附带 Skill、wrapper、runbook、脚本、AGENTS 五个文件 | 已停止后续沉淀和 PWF 清理；下次缩小主题粒度并减少文件引用 |
 
 ## 新任务（2026-04-27）：删除仓库根目录 `CLAUDE.md`（已完成 ✅）
 
